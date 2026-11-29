@@ -1,81 +1,189 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Fathah P. — a portfolio you can ping</title>
+<style>
+:root{--bg:#eef2fa;--tx:#0e1528;--mut:#5a6683;--ac:#0b8f7a;--ac2:#4a55d8;--wn:#c9741a;--pn:rgba(255,255,255,.8);--ln:rgba(14,21,40,.18);--nf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a14;--tx:#e6ecff;--mut:#8a97b8;--ac:#36f2c6;--ac2:#8392ff;--wn:#ffb86b;--pn:rgba(10,16,32,.76);--ln:rgba(140,160,220,.24);--nf:#0b1226}}
+:root[data-theme="dark"]{--bg:#060a14;--tx:#e6ecff;--mut:#8a97b8;--ac:#36f2c6;--ac2:#8392ff;--wn:#ffb86b;--pn:rgba(10,16,32,.76);--ln:rgba(140,160,220,.24);--nf:#0b1226}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(900px 500px at 12% 0%,rgba(131,146,255,.2),transparent 60%),radial-gradient(800px 520px at 88% 100%,rgba(54,242,198,.14),transparent 60%),var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 10px;pointer-events:none;z-index:5}
+.brand b{display:block;font-size:17px;letter-spacing:.14em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.r{display:flex;gap:12px;align-items:center;pointer-events:auto}
+.st{font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px;box-shadow:0 0 8px var(--ac);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+#th{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px}
+.hint{position:fixed;left:20px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);pointer-events:none}
+#pn{position:fixed;right:16px;top:74px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:400px;display:flex;flex-direction:column;background:var(--pn);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:18px;overflow:hidden;z-index:4;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.bar{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--ln);font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);letter-spacing:.1em}
+.bar b{color:var(--ac)}
+#out{flex:1;overflow:auto;padding:16px 18px;overscroll-behavior:contain}
+#out>*{animation:up .5s both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#out h2{margin:6px 0 10px;font-size:22px;line-height:1.25}
+#out h3{margin:16px 0 6px;font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+#out p{margin:0 0 10px}#out ul{margin:0 0 10px;padding-left:18px}#out li{margin:3px 0}
+.m{color:var(--mut);font-size:13px}
+.rep{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--ac);margin-bottom:10px}
+.q{border-left:2px solid var(--ac);padding-left:12px;font-style:italic;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font:12px ui-monospace,Menlo,Consolas,monospace;padding:3px 9px;border:1px solid var(--ln);border-radius:99px}
+a{color:var(--ac);cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--ac)}
+pre{margin:0 0 10px;font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--ln);scrollbar-width:none}
+.chips button{flex:none;background:none;color:var(--tx);border:1px solid var(--ln);border-radius:99px;padding:3px 11px;font:11.5px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.chips button:hover{border-color:var(--ac);color:var(--ac)}
+.pr{display:flex;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--ln);font:13px ui-monospace,Menlo,Consolas,monospace}
+.pr span{color:var(--ac)}
+#in{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit}
+#boot{position:fixed;inset:0;z-index:50;background:var(--bg);padding:12vh 8vw;font:13px/1.9 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);transition:opacity .7s;cursor:pointer}
+#boot b{color:var(--ac)}#boot div{animation:up .3s both}
+@media (max-width:820px){
+#pn{left:8px;right:8px;top:auto;width:auto;height:46vh;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.hint,.st{display:none}.brand b{font-size:14px}.brand span{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){#out>*{animation:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<header><div class="brand"><b>ABDUL FATHAH P.</b><span>IT Support · Networking · System Administration</span></div>
+<div class="r"><span class="st"><i></i>online · Kozhikode, IN</span><button id="th" aria-label="Toggle theme">◐</button></div></header>
+<div class="hint">↳ New here? Click any device to get to know Abdul</div>
+<aside id="pn"><div class="bar"><span>CONSOLE</span><b id="hn">ABDUL-R1</b></div>
+<div id="out"></div><div class="chips" id="chips"></div>
+<div class="pr"><span>R1#</span><input id="in" autocomplete="off" spellcheck="false" placeholder="type help, or click a device"></div></aside>
+<div id="boot"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),cv=$("#c"),x=cv.getContext("2d"),out=$("#out"),inp=$("#in"),hn=$("#hn");
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N=[
+{id:"about",host:"ABDUL-R1",ic:"R1",ip:"10.0.0.1"},
+{id:"skills",host:"SW-SKILLS",ic:"SW",ip:"10.0.1.2"},
+{id:"hospital",host:"PC-HOSPITAL",ic:"PC",ip:"10.0.2.3"},
+{id:"server",host:"SRV-LEARNING",ic:"SRV",ip:"10.0.3.4"},
+{id:"ccna",host:"LAB-CCNA",ic:"LAB",ip:"10.0.4.5"},
+{id:"edu",host:"EDU-UNI",ic:"EDU",ip:"10.0.5.6"},
+{id:"goals",host:"CLOUD-GOALS",ic:"☁",ip:"10.0.6.7"},
+{id:"contact",host:"MAIL-CONTACT",ic:"@",ip:"10.0.7.8"},
+{id:"you",host:"VISITOR",ic:"YOU",ip:"10.0.9.9"}];
+const by={};N.forEach((n,i)=>{by[n.id]=n;n.ph=i*1.7;n.pulse=0});
+const ring=["hospital","skills","server","goals","contact","you","edu","ccna"];
+const L=ring.map(i=>["about",i]).concat([["hospital","skills"],["skills","server"],["server","goals"],["edu","ccna"]]);
+const adj={};N.forEach(n=>adj[n.id]=[]);L.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+function path(a,b){const q=[[a]],s={[a]:1};while(q.length){const p=q.shift(),l=p[p.length-1];if(l==b)return p;adj[l].forEach(m=>{if(!s[m]){s[m]=1;q.push(p.concat(m))}})}return[a,b]}
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+const D={
+about:`<h2>Hello, I’m Abdul Fathah.</h2><p>A B.Sc. Computer Science graduate from Kozhikode, Kerala, with practical exposure to IT support and hospital IT operations. I’m comfortable with computer hardware, software troubleshooting, Windows, networking and end-user support, and I completed CCNA networking training covering routing, switching, VLANs, DHCP and network troubleshooting.</p><p>As an IT Trainee at National Hospital, I help staff with ERP applications, printer and scanner issues and day-to-day IT operations. I’m building a career in IT service desk and technical support, with problem-solving, communication and customer support at the core. Earlier customer-facing work taught me to communicate calmly with all kinds of people.</p><p class="q">“Curious about technology. Passionate about solving problems. Always learning.”</p><div class="tags"><span>IT Support</span><span>Service Desk</span><span>Networking</span><span>SysAdmin learner</span><span>Future builder</span></div><p class="m">↳ Visiting? Click the devices on the map to explore my skills, experience, training and goals. Everything here is real and nothing is exaggerated. Prefer typing? Try <a data-c="help">help</a>.</p>`,
+skills:`<h2>SW-SKILLS</h2><h3>Networking</h3><div class="tags"><span>TCP/IP</span><span>OSI</span><span>IPv4 / IPv6</span><span>Subnetting</span><span>VLAN</span><span>Trunking</span><span>Inter-VLAN routing</span><span>Static routing</span><span>OSPF</span><span>EIGRP</span><span>DHCP</span><span>NAT / PAT</span><span>ACL basics</span></div><h3>IT support</h3><div class="tags"><span>Desktop support</span><span>Hardware troubleshooting</span><span>Software troubleshooting</span><span>Windows 10/11 installation and configuration</span><span>Printer setup</span><span>Scanners</span><span>Document scanning</span><span>Hospital ERP support</span><span>Basic application troubleshooting</span><span>IP configuration</span><span>Connectivity checks</span><span>Gateway and DNS troubleshooting</span><span>End-user assistance</span></div><h3>System administration</h3><div class="tags"><span>Windows 10/11</span><span>Windows Server</span><span>Active Directory</span><span>DNS</span><span>DHCP</span><span>User management</span><span>Group Policy</span><span>Virtualization</span></div><p class="m">Basic Windows Server administration knowledge today; the rest of this list is an ongoing learning path.</p><h3>Studied and explored</h3><div class="tags"><span>Python</span><span>HTML</span><span>CSS</span><span>Django</span><span>Flutter</span><span>Firebase</span><span>Supabase</span><span>MySQL</span></div><h3>Tools</h3><p>Cisco Packet Tracer · Command line (ping, ipconfig, nslookup) · Virtual machines · Microsoft Office · Hospital ERP systems</p><h3>Soft skills</h3><div class="tags"><span>Problem-solving</span><span>Analytical thinking</span><span>Verbal and written communication</span><span>Customer-focused</span><span>Teamwork</span><span>Adaptability</span><span>Willingness to learn</span><span>Time management</span></div><p class="m">These tags show what I’ve learned or explored, not ratings.</p>`,
+hospital:`<h2>IT Trainee · IT Support</h2><p class="m">National Hospital, Kozhikode · Oct 2026 – present</p><ul><li>Assist hospital staff with day-to-day technical issues and IT-related support</li><li>Troubleshoot desktop computers and peripheral devices</li><li>Assist with printer installation, configuration and troubleshooting</li><li>Handle document scanning and related hardware issues</li><li>Support users with hospital ERP software and application problems</li><li>Help maintain the smooth functioning of IT equipment and systems</li></ul><p>Real users and real deadlines: end-user communication, hands-on hardware troubleshooting and enterprise application support.</p>`,
+server:`<h2>Windows Server</h2><p class="m">Currently learning</p><ul><li>Server installation and configuration</li><li>Active Directory and domain controllers</li><li>DNS and DHCP configuration</li><li>User and group management</li><li>Group Policy</li><li>Virtual machines and virtualization</li></ul><p>Self-directed study backed by practical lab work: I experiment with virtualization and OS installs on my own laptop, learning by building and breaking things.</p>`,
+ccna:`<h2>CCNA Networking Training</h2><p class="m">Info Campus, Calicut · Aug – Oct 2026 · Grade A</p><p>Coursework and hands-on labs completed. <b>Not an official Cisco certification.</b></p><h3>Covered</h3><ul><li>OSI and TCP/IP, LAN and WAN, IPv4/IPv6, subnetting</li><li>VLANs, trunking, inter-VLAN routing, port security basics</li><li>Static, default and dynamic routing: OSPF, EIGRP</li><li>DHCP, NAT, PAT, ACL fundamentals</li><li>Cisco router and switch configuration in Packet Tracer</li></ul>`,
+edu:`<h2>Education</h2><h3>B.Sc. Computer Science</h3><p>Peekay CICS Arts and Science College, Kozhikode<br>University of Calicut · 2023 – 2026 · Completed · Passed (above 50%)</p><h3>Higher Secondary</h3><p>Rahmaniya VHSS · 2022 · 82%</p><h3>SSLC</h3><p>Kunnamangalam HSS · 2020 · 80%</p><p class="m">Active member of the IEDC (Innovation and Entrepreneurship Development Centre) at college.</p>`,
+goals:`<h2>CLOUD-GOALS</h2><h3>Now</h3><ul><li>Land my first proper paid IT job, ideally in IT service desk or technical support</li><li>Sharpen practical networking and Windows Server skills</li><li>Grow confident in troubleshooting and professional English</li></ul><h3>Roles I’m aiming for</h3><div class="tags"><span>IT Support Engineer</span><span>Help Desk</span><span>Service Desk</span><span>Technical Support</span><span>Junior Network Engineer</span><span>SysAdmin Trainee</span></div><h3>Later</h3><ul><li>Cloud, DevOps and cybersecurity</li><li>Build products with friends, and one day my own tech company</li></ul>`,
+contact:`<h2>Let’s connect</h2><p>Open to a first full-time IT role: support, service desk, junior networking or system administration.</p><pre>Email    <a href="mailto:fathah071@gmail.com">fathah071@gmail.com</a>
+Based    Kozhikode, Kerala, India
+Speaks   English, Malayalam
+LinkedIn <a href="https://www.linkedin.com/in/abdul-fathah-076b60209" target="_blank" rel="noopener">abdul-fathah-076b60209</a></pre>`};
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+const AL={me:"about",router:"about",skill:"skills",tech:"skills",work:"hospital",experience:"hospital",job:"hospital",windows:"server",learning:"server",ad:"server",cisco:"ccna",lab:"ccna",training:"ccna",education:"edu",college:"edu",uni:"edu",future:"goals",cloud:"goals",email:"contact",mail:"contact",hire:"contact"};
+N.forEach(n=>AL[n.id]=n.id);
+const tg=k=>AL[k]||(N.find(n=>n.host.toLowerCase()==k)||{}).id;
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
+let W,H,dpr,R,col={},t=0,last=0,mx=-999,my=-999,hov=null,sel=null,hl=new Set(),P=[],Q=[],acc=0,seq=0;
+function cols(){const s=getComputedStyle(document.documentElement);["ac","ac2","wn","tx","mut","ln","nf"].forEach(k=>col[k]=s.getPropertyValue("--"+k).trim())}
+function layout(){
+dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+const d=W>820,cx=d?(W-416)/2:W/2,cy=d?H/2+24:(H*.54)/2+34;
+R=d?Math.min((W-416)*.33,H*.34):Math.min(W*.34,H*.17);
+by.about.bx=cx;by.about.by=cy;
+ring.forEach((id,i)=>{const a=-Math.PI/2+i*Math.PI/4;by[id].bx=cx+Math.cos(a)*R*(d?1.2:1);by[id].by=cy+Math.sin(a)*R*(d?.95:1)})}
+function send(r,k,done){Q.push({r,k,done,i:0,t:0,v:k=="amb"?90:620})}
+function ping(id,cb){const r=path("you",id);send(r,"ping",()=>send(r.slice().reverse(),"rep",cb))}
+function hit(px,py){let b=null,bd=1e9;N.forEach(n=>{const d=Math.hypot(n.x-px,n.y-py);if(d<(n.id=="about"?40:32)&&d<bd){bd=d;b=n.id}});return b}
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+function frame(ts){
+const dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;x.clearRect(0,0,W,H);
+x.fillStyle=col.mut;
+for(let gx=22;gx<W;gx+=44)for(let gy=22;gy<H;gy+=44){const d=Math.hypot(gx-mx,gy-my);x.globalAlpha=.1+Math.max(0,1-d/170)*.55;x.fillRect(gx-1,gy-1,2,2)}
+x.globalAlpha=1;
+N.forEach(n=>{n.x=n.bx+(rm?0:Math.sin(t*.7+n.ph)*5);n.y=n.by+(rm?0:Math.cos(t*.6+n.ph*1.3)*5);n.pulse=Math.max(0,n.pulse-dt*1.6)});
+L.forEach(([a,b])=>{const A=by[a],B=by[b],on=hl.has(a+b)||hl.has(b+a);x.strokeStyle=on?col.ac:col.ln;x.lineWidth=on?1.8:1;x.setLineDash(on?[6,6]:[2,7]);x.lineDashOffset=-t*(on?34:8);x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()});
+x.setLineDash([]);
+acc+=dt;if(acc>(rm?1.4:.3)&&P.length<50){acc=0;const l=L[Math.random()*L.length|0];send(Math.random()<.5?l.slice():l.slice().reverse(),"amb")}
+const c0=by.about;x.strokeStyle=col.ac;x.lineWidth=2;x.globalAlpha=.55;x.beginPath();x.arc(c0.x,c0.y,50,t*1.6,t*1.6+1.1);x.stroke();x.globalAlpha=.15;x.lineWidth=1;x.beginPath();x.arc(c0.x,c0.y,50,0,7);x.stroke();x.globalAlpha=1;
+P=P.filter(p=>{
+let A=by[p.r[p.i]],B=by[p.r[p.i+1]],len=Math.hypot(B.x-A.x,B.y-A.y)||1;
+p.t+=p.v*dt/len;
+if(p.t>=1){p.t=0;p.i++;B.pulse=p.k=="amb"?.35:1;if(p.i>=p.r.length-1){p.done&&p.done();return false}A=by[p.r[p.i]];B=by[p.r[p.i+1]];len=Math.hypot(B.x-A.x,B.y-A.y)||1}
+const px=A.x+(B.x-A.x)*p.t,py=A.y+(B.y-A.y)*p.t,c=p.k=="amb"?col.ac2:p.k=="ping"?col.ac:col.wn,s=p.k=="amb"?2.4:5;
+x.strokeStyle=c;x.globalAlpha=.45;x.lineWidth=s;x.beginPath();x.moveTo(px,py);x.lineTo(px-(B.x-A.x)/len*18,py-(B.y-A.y)/len*18);x.stroke();x.globalAlpha=1;
+x.fillStyle=c;x.shadowColor=c;x.shadowBlur=p.k=="amb"?6:16;x.beginPath();x.arc(px,py,s,0,7);x.fill();x.shadowBlur=0;return true});
+P=P.concat(Q);Q=[];
+N.forEach(n=>{const core=n.id=="about",on=sel==n.id,h=hov==n.id,r=(core?32:23)*(h?1.14:1);
+if(n.pulse>0){x.strokeStyle=col.ac;x.globalAlpha=n.pulse*.6;x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,r+(1-n.pulse)*24,0,7);x.stroke();x.globalAlpha=1}
+x.shadowColor=col.ac;x.shadowBlur=on||h?26:8;x.fillStyle=col.nf;x.strokeStyle=on?col.ac:n.id=="you"?col.wn:col.ac2;x.lineWidth=on?2.5:1.5;
+x.beginPath();if(["skills","server","ccna"].includes(n.id))x.roundRect(n.x-r,n.y-r,2*r,2*r,9);else x.arc(n.x,n.y,r,0,7);
+x.fill();x.stroke();x.shadowBlur=0;
+if(on){x.setLineDash([4,7]);x.lineDashOffset=-t*20;x.beginPath();x.arc(n.x,n.y,r+9,0,7);x.stroke();x.setLineDash([])}
+x.textAlign="center";x.fillStyle=n.id=="you"?col.wn:col.tx;x.font="700 "+(core?15:11)+"px ui-monospace,Menlo,Consolas,monospace";x.textBaseline="middle";x.fillText(n.ic,n.x,n.y+1);
+x.fillStyle=on||h?col.ac:col.mut;x.font="10.5px ui-monospace,Menlo,Consolas,monospace";x.fillText(n.host,n.x,n.y+r+14)});
+requestAnimationFrame(frame)}
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="website">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+function paint(){[...out.children].forEach((e,i)=>e.style.setProperty("--i",i));out.scrollTop=0}
+function say(h){out.innerHTML=h;paint()}
+function route(id){hl=new Set();const p=path("you",id);for(let i=0;i<p.length-1;i++)hl.add(p[i]+p[i+1])}
+function go(id){const n=by[id],k=++seq;sel=id;route(id);hn.textContent=n.host;
+say(`<div class="rep">Pinging ${n.host} [${n.ip}] with 32 bytes of data…</div>`);
+ping(id,()=>{if(k!=seq)return;say(`<div class="rep">Reply from ${n.ip}: bytes=32 time=${2+Math.random()*7|0}ms TTL=64</div>`+D[id])})}
+const esc=s=>(s||"").replace(/[<>&"]/g,"");
+function run(raw){raw=raw.trim();if(!raw)return;const w=raw.toLowerCase().split(/\s+/),c=w[0],a=w[1];
+if(["ping","show","connect","ssh","telnet","open","cd"].includes(c)){const id=tg(a);return id&&id!="you"?go(id):say(`<div class="rep">Ping request could not find host “${esc(a)}”.</div><p>Try <a data-c="ls">ls</a> to list devices.</p>`)}
+if(tg(c)&&tg(c)!="you")return go(tg(c));
+if(c=="help"||c=="?")return say(`<div class="rep">Available commands</div><pre><a data-c="ls">ls</a>             list devices
+ping &lt;device&gt;   open a section
+<a data-c="traceroute hospital">traceroute</a> &lt;d&gt;  follow the packet
+<a data-c="whoami">whoami</a>         who is this?
+<a data-c="ipconfig">ipconfig</a>       host details
+<a data-c="nslookup abdul">nslookup</a>       resolve a name
+<a data-c="clear">clear</a>          reset</pre><p class="m">Or just click any device on the map.</p>`);
+if(c=="ls"||c=="devices"||c=="dir")return say(`<div class="rep">Devices on this network</div><pre>${N.filter(n=>n.id!="you").map(n=>`${n.ip.padEnd(10)} <a data-c="ping ${n.id}">${n.host}</a>`).join("\n")}</pre>`);
+if(c=="whoami")return say(`<div class="rep">abdul-fathah\\visitor-welcome</div><p>Abdul Fathah P. — IT Support, Networking and System Administration. Computer Science graduate, hospital IT trainee, lifelong tinkerer.</p><p class="m">You’re the orange node. Try <a data-c="ping about">ping about</a>.</p>`);
+if(c=="ipconfig")return say(`<pre>Windows IP Configuration
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+Host Name . . . . . : abdul-fathah
+Primary Role  . . . : IT Support Trainee
+Location  . . . . . : Kozhikode, Kerala, IN
+Languages . . . . . : English, Malayalam
+Status  . . . . . . : Learning. Always.</pre>`);
+if(c=="traceroute"||c=="tracert"){const id=tg(a);if(!id||id=="you")return say(`<p>Usage: traceroute &lt;device&gt;</p>`);const p=path("you",id),k=++seq;sel=id;route(id);hn.textContent=by[id].host;
+say(`<div class="rep">Tracing route to ${by[id].host}</div><pre>${p.map((h,i)=>`${i+1}   ${1+i*2}ms   ${by[h].host}`).join("\n")}</pre><p class="m">Trace complete. <a data-c="ping ${id}">ping ${id}</a> to open it.</p>`);ping(id,()=>{});return}
+if(c=="clear"||c=="cls"){sel=null;hl=new Set();hn.textContent="ABDUL-R1";return go("about")}
+if(c=="nslookup")return say(`<pre>Server:   abdul-r1
+Address:  10.0.0.1
 
-  <title>website</title>
-  <link rel="manifest" href="manifest.json">
-  <script type="module">
-           // Import the functions you need from the SDKs you need
-         import { initializeApp } from "firebase/app";
-         import { getAnalytics } from "firebase/analytics";
-       // TODO: Add SDKs for Firebase products that you want to use
-       // https://firebase.google.com/docs/web/setup#available-libraries
+Name:     abdul-fathah.local
+Address:  10.0.0.1</pre><p class="m">DNS resolves. Try <a data-c="ping about">ping about</a>.</p>`);
+if(c=="sudo"||c=="rm")return say(`<p>Nice try. This network is read-only, but I like your style. 😄</p>`);
+say(`<div class="rep">'${esc(c)}' is not recognized as an internal or external command.</div><p>Type <a data-c="help">help</a>.</p>`)}
 
-       // Your web app's Firebase configuration
-       // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-       const firebaseConfig = {
-         apiKey: "AIzaSyA8_Vz70yoX_fynQBccBZUHLLICCVYzhiA",
-         authDomain: "website-6459b.firebaseapp.com",
-         projectId: "website-6459b",
-         storageBucket: "website-6459b.appspot.com",
-         messagingSenderId: "14316668202",
-         appId: "1:14316668202:web:035f539c3be62f1b474a53",
-         measurementId: "G-VL2RZEFETE"
-       };
+document.addEventListener("click",e=>{const a=e.target.closest("[data-c]");if(a){e.preventDefault();run(a.dataset.c)}});
+inp.addEventListener("keydown",e=>{if(e.key=="Enter"){run(inp.value);inp.value=""}});
+$("#chips").innerHTML=[["about","about"],["skills","skills"],["work","hospital"],["server","server"],["ccna","ccna"],["edu","edu"],["future","goals"],["contact","contact"]].map(([l,i])=>`<button data-c="ping ${i}">${l}</button>`).join("");
+cv.addEventListener("click",e=>{const h=hit(e.clientX,e.clientY);if(h)run(h=="you"?"whoami":"ping "+h)});
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;hov=hit(mx,my);cv.style.cursor=hov&&hov!="you"?"pointer":"default"});
+addEventListener("resize",layout);
+$("#th").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur=="dark"?"light":"dark";cols()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",cols);
 
-       // Initialize Firebase
-       const app = initializeApp(firebaseConfig);
-       const analytics = getAnalytics(app);
-  </script>
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    var serviceWorkerVersion = '2738033654';
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
-</head>
-<body>
-  <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        },
-        onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+const BL=["ABDUL-R1 · bootstrap v1.0","Loading interfaces … Gi0/0 Gi0/1 Gi0/2 … <b>up</b>","Neighbours discovered: <b>8 devices</b>","OSPF adjacency … <b>FULL</b>","Welcome, visitor. Click any device to get to know Abdul."];
+const bt=$("#boot");let bi=0;
+function endBoot(){if(bt.dataset.d)return;bt.dataset.d=1;bt.style.opacity=0;setTimeout(()=>bt.remove(),750);go("about")}
+function step(){if(bt.dataset.d)return;if(bi<BL.length){bt.insertAdjacentHTML("beforeend","<div>"+BL[bi++]+"</div>");setTimeout(step,rm?60:340)}else setTimeout(endBoot,450)}
+bt.onclick=endBoot;
+cols();layout();requestAnimationFrame(frame);step();
+})();
+</script></body></html>
